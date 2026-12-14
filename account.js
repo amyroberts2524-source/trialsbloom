@@ -65,7 +65,7 @@ window.Account = {
       ? this.user.remindersEnabled
         ? this.mailMode === 'console'
           ? ''
-          : 'Email reminders enabled · 2 days + 1 day before. Check Connections for worker status.'
+          : ''
         : 'Email reminders are paused. Enable them in My account.'
       : '';
 
