@@ -1,0 +1,19 @@
+{
+  "name": "trialbloom",
+  "version": "0.2.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "worker": "node --env-file-if-exists=.env worker.js",
+    "migrate": "node --env-file-if-exists=.env backend/migrate.js",
+    "test": "node --test test.js backend/*.test.js",
+    "test:mysql": "node --env-file-if-exists=.env --test integration/mysql.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mysql2": "^3.14.0"
+  }
+}

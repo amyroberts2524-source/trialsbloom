@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>TrialBloom </title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <aside>
+      <a class="brand" href="#">✳ trialbloom.</a>
+      <small class="workspace">YOUR LITTLE CONTROL ROOM</small>
+
+      <nav>
+        <button class="active" data-view="active">▦ &nbsp; My trials</button>
+        <button data-view="archive">◷ &nbsp; History</button>
+        <button id="connections">↗ &nbsp; Connections</button>
+      </nav>
+
+      <div class="privacy-card">
+        
+        <b>Your trials. Your business.</b>
+        <p>Private mode keeps your details in this browser. No account needed.</p>
+        <button id="privacy">Manage my data ↗</button>
+      </div>
+
+      <div class="profile">
+        ● &nbsp; You, in control
+        <small>Private workspace</small>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <span>Workspace &nbsp; / &nbsp; <b id="page-name">My trials</b></span>
+        <span class="badge">Private mode</span>
+      </header>
+
+      <section class="intro">
+        <div>
+          <small class="eyebrow">A LITTLE HEADSPACE, BACK.</small>
+          <h1>Try freely.<br><em>Decide on your terms.</em></h1>
+          <p>All your free trials, one calm little corner.<br>Keep what you love. Catch the rest before they renew.</p>
+        </div>
+
+        <div class="art" aria-hidden="true">
+          <div class="orbit"></div>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <span>✦</span>
+          <small>ROOM TO EXPLORE</small>
+        </div>
+      </section>
+
+      <section class="stats">
+        <article>
+          <span>Active trials</span>
+          <strong id="active-count">0</strong>
+          <small>A world of possibilities</small>
+        </article>
+
+        <article>
+          <span>Deadlines within 48 hours</span>
+          <strong id="soon-count">0</strong>
+          <small>A little attention goes a long way</small>
+        </article>
+
+        <article>
+          <span>Next renewal amounts</span>
+          <strong id="amounts">—</strong>
+          <small>Active trials, grouped by currency</small>
+        </article>
+      </section>
+
+      <section class="trials">
+        <div class="heading">
+          <div>
+            <h2 id="list-title">Your trials</h2>
+            <p>A clear view of all your active trials.</p>
+          </div>
+          <button class="primary" id="add">＋ Add a trial</button>
+        </div>
+
+        <div class="toolbar">
+          <input
+            id="search"
+            type="search"
+            placeholder="⌕  Find a trial…"
+            aria-label="Search trials"
+          >
+          <label>
+            Sort by
+            <select id="sort">
+              <option value="deadline">Deadline</option>
+              <option value="name">Name</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="cards" id="trial-list"></div>
+      </section>
+
+      <section class="reminder-note">
+        <span>✧</span>
+        <div>
+          <b>A heads-up, twice.</b>
+          <p>Download each trial’s calendar event for alerts 2 days and 1 day before the deadline. Enable notifications in your calendar app.</p>
+        </div>
+        <small>2 DAYS · 1 DAY</small>
+      </section>
+
+      <footer>
+        <span>Made for a little less “oh no.”</span>
+      
+      </footer>
+    </main>
+
+    <dialog id="trial-dialog">
+      <form id="trial-form">
+        <div class="dialog-heading">
+          <div>
+            <small class="eyebrow">MAKE SPACE FOR SOMETHING NEW</small>
+            <h2 id="form-title">Plant a trial</h2>
+          </div>
+          <button type="button" data-close class="close" aria-label="Close">×</button>
+        </div>
+
+        <input id="trial-id" type="hidden">
+
+        <label>
+          Service name
+          <input
+            id="service"
+            required
+            maxlength="80"
+            placeholder="e.g. Spotify"
+          >
+        </label>
+
+        <label>
+          Cancellation deadline
+          <input id="deadline" type="datetime-local" required>
+        </label>
+
+        <p class="hint" id="timezone"></p>
+
+        <div class="row">
+          <label>
+            Renewal price
+            <input
+              id="price"
+              type="number"
+              min="0"
+              max="100000000"
+              step=".01"
+              required
+              placeholder="0.00"
+            >
+          </label>
+
+          <label>
+            Currency
+            <select id="currency">
+              <option>USD</option>
+              <option>NAD</option>
+              <option>ZAR</option>
+              <option>EUR</option>
+              <option>GBP</option>
+              <option>INR</option>
+              <option>AUD</option>
+              <option>CAD</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            Billing frequency
+            <select id="frequency">
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+              <option value="weekly">Weekly</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+
+          <label>
+            Subscribed through
+            <select id="provider">
+              <option value="direct">Service website</option>
+              <option value="apple">Apple App Store</option>
+              <option value="google">Google Play</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Cancellation page URL (optional)
+          <input
+            id="url"
+            type="url"
+            placeholder="https://service.com/account"
+          >
+        </label>
+
+        <div class="form-note">
+          Calendar alerts: 2 days + 1 day before. This version does not send emails or cancel subscriptions.
+        </div>
+
+        <button class="primary save">Save my trial ↗</button>
+      </form>
+    </dialog>
+
+    <dialog id="info-dialog">
+      <div class="dialog-heading">
+        <h2 id="info-title"></h2>
+        <button class="close" data-close aria-label="Close">×</button>
+      </div>
+      <div id="info-body"></div>
+    </dialog>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="logic.js"></script>
+    <script src="app.js"></script>
+    <script src="account.js"></script>
+    <script src="google-calendar.js"></script>
+  </body>
+</html>
